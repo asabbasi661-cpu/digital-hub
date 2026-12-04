@@ -1,0 +1,480 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Hub</title>
+
+<style> 
+.task-item {
+  background: #0b1427;
+  padding: 12px;
+  border-radius: 9px;
+  margin: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+
+.task-item span {
+  flex: 1;
+}
+
+.task-item button {
+  width: auto;
+  margin: 0;
+  padding: 9px;
+}
+
+.done {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.small-text {
+  color: #9caac2;
+  font-size: 13px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #0b1020;
+  color: #ffffff;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+
+header {
+  padding: 25px 5px;
+}
+
+.logo {
+  color: #72d5ff;
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  color: #9caac2;
+  margin-top: 8px;
+}
+
+.hero {
+  background: linear-gradient(135deg,#192d50,#30205b);
+  padding: 28px;
+  border-radius: 20px;
+  margin: 15px 0 25px;
+}
+
+.hero h1 {
+  font-size: 28px;
+  margin: 0 0 10px;
+}
+
+.hero p {
+  color: #c2cce0;
+  line-height: 1.6;
+}
+
+.clock {
+  color: #75d9ff;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.section-title {
+  margin: 25px 0 15px;
+  font-size: 21px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 18px;
+}
+
+.card {
+  background: #151e33;
+  padding: 22px;
+  border: 1px solid #293750;
+  border-radius: 17px;
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #79d9ff;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  margin: 7px 0;
+  border: 1px solid #35445f;
+  border-radius: 9px;
+  background: #0b1427;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  background: linear-gradient(90deg,#168fd5,#8155df);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: 0.8;
+}
+
+.result {
+  color: #7ce5b3;
+  font-weight: bold;
+  min-height: 22px;
+}
+
+footer {
+  text-align: center;
+  color: #8491a8;
+  margin-top: 35px;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">✦ DIGITAL HUB</div>
+  <div class="subtitle">Your Personal Digital Workspace</div>
+</header>
+
+<section class="hero">
+  <h1>Welcome to Digital Hub 👋</h1>
+  <p>Your ideas, tools and productivity in one place.</p>
+  <div class="clock" id="clock">Loading...</div>
+  <div id="date"></div>
+</section>
+
+<h2 class="section-title">My Digital Tools</h2>
+
+<div class="grid">
+
+<section class="card">
+  <h2>🧮 Calculator</h2>
+
+  <input id="a" type="number" placeholder="First number">
+  <select id="operation">
+    <option value="+">Addition (+)</option>
+    <option value="-">Subtraction (-)</option>
+    <option value="*">Multiplication (×)</option>
+    <option value="/">Division (÷)</option>
+  </select>
+  <input id="b" type="number" placeholder="Second number">
+
+  <button onclick="calculate()">Calculate</button>
+  <p class="result" id="result">Result: --</p>
+</section>
+
+<section class="card">
+  <h2>📝 Smart Notes</h2>
+
+  <textarea id="note" rows="6"
+    placeholder="Write your ideas here..."></textarea>
+
+  <button onclick="saveNote()">Save Note</button>
+  <button onclick="clearNote()">Clear Note</button>
+
+  <p class="result" id="status"></p>
+</section>
+
+</div>
+
+<h2 class="section-title">More Smart Tools</h2>
+
+<div class="grid">
+
+<section class="card">
+  <h2>✅ Smart To-Do List</h2>
+  <input id="taskInput" placeholder="Enter your task">
+  <button onclick="addTask()">Add Task</button>
+  <div id="taskList"></div>
+</section>
+
+<section class="card">
+  <h2>🔐 Password Generator</h2>
+  <input id="passLength" type="number"
+    value="16" min="8" max="32"
+    placeholder="Password length">
+  <button onclick="generatePassword()">
+    Generate Password
+  </button>
+  <input id="passwordOutput"
+    placeholder="Your password" readonly>
+  <p class="small-text">
+    Use a unique password for every account.
+  </p>
+</section>
+
+<section class="card">
+  <h2>📏 Unit Converter</h2>
+
+  <input id="unitValue" type="number"
+    placeholder="Enter value">
+
+  <select id="unitType">
+    <option value="km">Kilometers to Miles</option>
+    <option value="kg">Kilograms to Pounds</option>
+    <option value="cm">Centimeters to Inches</option>
+    <option value="c">Celsius to Fahrenheit</option>
+  </select>
+
+  <button onclick="convertUnit()">Convert</button>
+  <p class="result" id="unitResult">
+    Result: --
+  </p>
+</section>
+
+</div>
+
+<footer>
+  <p>✦ DIGITAL HUB</p>
+  <p>Created with creativity and passion.</p>
+</footer>
+
+</div>
+
+<script>
+
+// Live clock
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("clock").innerText =
+    now.toLocaleTimeString();
+
+  document.getElementById("date").innerText =
+    now.toLocaleDateString(undefined, {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+// Calculator
+function calculate() {
+  const a = document.getElementById("a").value;
+  const b = document.getElementById("b").value;
+  const op = document.getElementById("operation").value;
+
+  if (a.trim() === "" || b.trim() === "") {
+    document.getElementById("result").innerText =
+      "Please enter both numbers.";
+    return;
+  }
+
+  const x = Number(a);
+  const y = Number(b);
+  let answer;
+
+  switch(op) {
+    case "+":
+      answer = x + y;
+      break;
+    case "-":
+      answer = x - y;
+      break;
+    case "*":
+      answer = x * y;
+      break;
+    case "/":
+      if (y === 0) {
+        document.getElementById("result").innerText =
+          "Cannot divide by zero.";
+        return;
+      }
+      answer = x / y;
+      break;
+  }
+
+  document.getElementById("result").innerText =
+    "Result: " + answer;
+}
+
+// Load saved note
+document.getElementById("note").value =
+  localStorage.getItem("myNote") || "";
+
+// Save note
+function saveNote() {
+  const value = document.getElementById("note").value;
+
+  localStorage.setItem("myNote", value);
+
+  document.getElementById("status").innerText =
+    "✓ Note saved successfully!";
+}
+
+// Clear note
+function clearNote() {
+  document.getElementById("note").value = "";
+  localStorage.removeItem("myNote");
+
+  document.getElementById("status").innerText =
+    "Note cleared.";
+}
+
+// SMART TO-DO LIST
+
+/** @type {{ text: string, done: boolean }[]} */
+let tasks = JSON.parse(
+  localStorage.getItem("hubTasks") || "[]"
+);
+
+function showTasks() {
+  const list = document.getElementById("taskList");
+  list.innerHTML = "";
+
+  tasks.forEach((task, index) => {
+    const item = document.createElement("div");
+    item.className = "task-item";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = task.done;
+    checkbox.style.width = "auto";
+    checkbox.onchange = () => {
+      tasks[index].done = checkbox.checked;
+      saveTasks();
+    };
+
+    const label = document.createElement("span");
+    label.textContent = task.text;
+    if (task.done) label.className = "done";
+
+    const del = document.createElement("button");
+    del.textContent = "Delete";
+    del.onclick = () => {
+      tasks.splice(index, 1);
+      saveTasks();
+    };
+
+    item.append(checkbox, label, del);
+    list.appendChild(item);
+  });
+}
+
+function saveTasks() {
+  localStorage.setItem("hubTasks", JSON.stringify(tasks));
+  showTasks();
+}
+
+function addTask() {
+  const input = document.getElementById("taskInput");
+  const value = input.value.trim();
+
+  if (!value) return;
+
+  tasks.push({ text: value, done: false });
+  input.value = "";
+  saveTasks();
+}
+
+showTasks();
+
+
+// PASSWORD GENERATOR
+
+function generatePassword() {
+  const length = Number(
+    document.getElementById("passLength").value
+  );
+
+  if (!Number.isInteger(length) || length < 8 || length > 32) {
+    alert("Choose a length between 8 and 32.");
+    return;
+  }
+
+  const chars =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
+    "abcdefghijklmnopqrstuvwxyz" +
+    "0123456789!@#$%&*?";
+
+  const random = new Uint32Array(length);
+  crypto.getRandomValues(random);
+
+  let password = "";
+
+  for (let i = 0; i < length; i++) {
+    password += chars[random[i] % chars.length];
+  }
+
+  document.getElementById("passwordOutput").value =
+    password;
+}
+
+
+// UNIT CONVERTER
+
+function convertUnit() {
+  const input = document.getElementById("unitValue").value;
+  const value = Number(input);
+  const type = document.getElementById("unitType").value;
+
+  if (input.trim() === "" || !Number.isFinite(value)) {
+    document.getElementById("unitResult").innerText =
+      "Enter a valid number.";
+    return;
+  }
+
+  let result;
+
+  switch (type) {
+    case "km":
+      result = value * 0.621371 + " miles";
+      break;
+
+    case "kg":
+      result = value * 2.20462 + " pounds";
+      break;
+
+    case "cm":
+      result = value * 0.393701 + " inches";
+      break;
+
+    case "c":
+      result = (value * 9 / 5 + 32) + " °F";
+      break;
+  }
+
+  document.getElementById("unitResult").innerText =
+    "Result: " + result;
+}
+
+</script>
+</body>
+</html>
